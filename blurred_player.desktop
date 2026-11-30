@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Blurred Player
+Comment=Frosted superellipse GTK4 video player for the Blurred Desktop Suite
+Exec=blurred_player %U
+Icon=blurred_player
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Player;GTK;
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/ogg;video/mpeg;
+StartupWMClass=com.github.blurredplayer

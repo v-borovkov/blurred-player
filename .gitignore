@@ -1,0 +1,5 @@
+blurred_player
+test_player
+*.o
+*.rpm
+build/

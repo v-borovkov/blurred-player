@@ -1,0 +1,305 @@
+@define-color accent_start #FFB857;
+@define-color accent_mid #FF6B00;
+@define-color accent_end #D14000;
+
+window,
+window.maximized,
+window.fullscreen,
+.background,
+window.csd,
+window.solid-csd {
+    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+.player-header-bar {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    min-height: 68px;
+    padding: 20px 88px 0 88px;
+}
+
+.player-header-bar.is-maximized {
+    padding: 5px 24px 0 24px;
+}
+
+.player-title-label {
+    color: #f3f5f8;
+    font-weight: 700;
+    font-size: 13px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.player-meta-label {
+    color: rgba(235, 240, 248, 0.78);
+    font-size: 11px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+window.theme-light .player-title-label {
+    color: #181c24;
+    text-shadow: none;
+}
+
+window.theme-light .player-meta-label {
+    color: rgba(24, 28, 36, 0.72);
+    text-shadow: none;
+}
+
+/* Neomorphic Header Pills & Nav Buttons */
+button.player-pill-btn,
+button.player-nav-btn {
+    min-height: 28px;
+    min-width: 28px;
+    padding: 0 10px;
+    color: #e6ecf5;
+    font-size: 12px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    border-radius: 11px;
+    background-color: #3a4152;
+    background-image:
+        linear-gradient(to bottom, #4b5469 0%, #343b4b 100%),
+        linear-gradient(145deg, rgba(130, 144, 172, 0.55) 0%, rgba(32, 37, 48, 0.85) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
+        inset 0 -1px 1px rgba(18, 22, 30, 0.55),
+        -2px -2px 4px rgba(255, 255, 255, 0.08),
+        2px 3px 6px rgba(12, 15, 22, 0.52);
+    transition: all 140ms ease;
+}
+
+button.player-nav-btn {
+    padding: 0;
+}
+
+window.theme-light button.player-pill-btn,
+window.theme-light button.player-nav-btn {
+    color: #1e2430;
+    background-color: #eef1f7;
+    background-image:
+        linear-gradient(to bottom, #ffffff 0%, #e4e8f0 100%),
+        linear-gradient(145deg, rgba(160, 172, 194, 0.70) 0%, rgba(110, 122, 146, 0.85) 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        2px 3px 6px rgba(24, 28, 36, 0.14);
+}
+
+button.player-pill-btn:hover,
+button.player-nav-btn:hover,
+button.player-pill-btn.active-glow {
+    color: @accent_start;
+    border: 2px solid transparent;
+    border-radius: 11px;
+    background-image:
+        linear-gradient(to bottom, #545f76 0%, #3b4355 100%),
+        linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        2px 3px 8px alpha(@accent_mid, 0.38),
+        0 0 14px alpha(@accent_mid, 0.48);
+}
+
+window.theme-light button.player-pill-btn:hover,
+window.theme-light button.player-nav-btn:hover,
+window.theme-light button.player-pill-btn.active-glow {
+    color: @accent_end;
+    background-image:
+        linear-gradient(to bottom, #ffffff 0%, #edf0f7 100%),
+        linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+}
+
+.joined-btn-group {
+    border: 2px solid transparent;
+    border-radius: 11px;
+    background-color: #3a4152;
+    background-image:
+        linear-gradient(to bottom, #4b5469 0%, #343b4b 100%),
+        linear-gradient(145deg, rgba(130, 144, 172, 0.55) 0%, rgba(32, 37, 48, 0.85) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
+        2px 3px 6px rgba(12, 15, 22, 0.52);
+}
+
+window.theme-light .joined-btn-group {
+    background-color: #eef1f7;
+    background-image:
+        linear-gradient(to bottom, #ffffff 0%, #e4e8f0 100%),
+        linear-gradient(145deg, rgba(160, 172, 194, 0.70) 0%, rgba(110, 122, 146, 0.85) 100%);
+}
+
+.joined-btn-group > button.player-nav-btn {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    min-height: 28px;
+    min-width: 30px;
+}
+
+.joined-btn-group > button.player-nav-btn:first-child {
+    border-top-left-radius: 9px;
+    border-bottom-left-radius: 9px;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.joined-btn-group > button.player-nav-btn:last-child {
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
+}
+
+/* Circular Window Controls */
+button.player-win-btn,
+button.player-win-btn:active {
+    min-height: 28px;
+    min-width: 28px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: #3a4152;
+    background-image:
+        linear-gradient(145deg, #4e586e 0%, #313847 100%),
+        linear-gradient(145deg, rgba(135, 150, 178, 0.55) 0%, rgba(28, 33, 44, 0.85) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+        -2px -2px 4px rgba(255, 255, 255, 0.08),
+        2px 3px 6px rgba(12, 15, 22, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.24);
+    transition: all 120ms ease;
+}
+
+window.theme-light button.player-win-btn,
+window.theme-light button.player-win-btn:active {
+    background-color: #eef1f7;
+    background-image:
+        linear-gradient(145deg, #ffffff 0%, #e4e8f0 100%),
+        linear-gradient(145deg, rgba(160, 172, 194, 0.70) 0%, rgba(110, 122, 146, 0.85) 100%);
+}
+
+button.player-win-btn:hover {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-image:
+        linear-gradient(145deg, #566178 0%, #3a4254 100%),
+        linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 0 14px alpha(@accent_mid, 0.48);
+}
+
+button.player-win-btn image { -gtk-icon-size: 14px; }
+.player-header-bar > box:last-child > button.player-win-btn:first-child image { color: #f0a52a; }
+.player-header-bar > box:last-child > button.player-win-btn:nth-child(2) image { color: #2ecc71; }
+.player-header-bar > box:last-child > button.player-win-btn:last-child image { color: #ff5f56; }
+
+/* Video Stage & Drag-and-Drop Empty Card */
+.player-stage {
+    margin: 0;
+    background: transparent;
+    background-color: transparent;
+    border: none;
+}
+
+.player-stage.drop-active {
+    border: 2px dashed @accent_mid;
+    background-color: alpha(@accent_mid, 0.14);
+}
+
+.player-drop-card {
+    padding: 36px 48px;
+    border-radius: 24px;
+    background-color: rgba(34, 40, 54, 0.65);
+    border: 1.5px dashed rgba(255, 255, 255, 0.24);
+}
+
+window.theme-light .player-drop-card {
+    background-color: rgba(255, 255, 255, 0.78);
+    border: 1.5px dashed rgba(24, 28, 36, 0.26);
+}
+
+.player-drop-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f3f5f8;
+}
+
+window.theme-light .player-drop-title {
+    color: #181c24;
+}
+
+.player-drop-sub {
+    font-size: 12px;
+    color: rgba(235, 240, 248, 0.72);
+}
+
+window.theme-light .player-drop-sub {
+    color: rgba(24, 28, 36, 0.68);
+}
+
+/* Floating Frosted Transport Bar */
+.player-transport-bar {
+    margin: 0 56px 20px 56px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    background-color: rgba(38, 44, 58, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 22px rgba(8, 10, 16, 0.45);
+}
+
+window.theme-light .player-transport-bar {
+    background-color: rgba(244, 246, 251, 0.86);
+    border: 1px solid rgba(24, 28, 36, 0.12);
+    box-shadow: 0 8px 22px rgba(24, 28, 36, 0.12);
+}
+
+.player-time-label {
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #e8edf6;
+}
+
+window.theme-light .player-time-label {
+    color: #1e2430;
+}
+
+scale.player-slider trough {
+    min-height: 6px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+window.theme-light scale.player-slider trough {
+    background-color: rgba(24, 28, 36, 0.16);
+}
+
+scale.player-slider highlight {
+    min-height: 6px;
+    border-radius: 999px;
+    background-image: linear-gradient(90deg, @accent_start 0%, @accent_mid 60%, @accent_end 100%);
+}
+
+scale.player-slider slider {
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    border: 2px solid @accent_mid;
+    box-shadow: 0 0 8px alpha(@accent_mid, 0.55);
+}
