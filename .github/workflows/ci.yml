@@ -1,28 +1,127 @@
-name: CI
+name: Sanitizer CI & Release Packages
+
 on:
-push:
-branches: [ main, master ]
-pull_request:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
 jobs:
-build-and-test:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- name: Install dependencies
-run: |
-sudo apt-get update
-sudo apt-get install -y gcc make pkg-config libgtk-4-dev xvfb cppcheck
-- name: Static analysis
-run: |
-cppcheck --enable=warning,style,performance,portability --error-exitcode=1 
---inline-suppr --suppress=missingIncludeSystem --suppress=constParameterPointer 
---suppress=constParameterCallback src/ tests/
-- name: Build and run ASan/UBSan tests
-run: |
-make sanitize
-make test
-- name: Release build & install check
-run: |
-make clean
-make -j"$(nproc)"
-make install DESTDIR=/tmp/pkg
+  sanitizer-and-tests:
+    name: ASan + UBSan Build & Headless Test Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GTK4, Cppcheck & Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            pkg-config \
+            libgtk-4-dev \
+            libglib2.0-dev \
+            cppcheck \
+            xvfb \
+            xauth
+
+      - name: Run Cppcheck Static Analysis
+        run: |
+          cppcheck --enable=warning,style,performance,portability \
+            --std=c17 --error-exitcode=1 \
+            --inline-suppr \
+            --suppress=missingIncludeSystem \
+            --suppress=unusedFunction \
+            --suppress=constParameterPointer \
+            --suppress=constParameterCallback \
+            src/ tests/
+
+      - name: Build with ASan + UBSan
+        run: |
+          make sanitize -j"$(nproc)"
+
+      - name: Run Automated Tests under Sanitizers
+        env:
+          GTK_A11Y: "none"
+          ASAN_OPTIONS: "halt_on_error=1:abort_on_error=1"
+          UBSAN_OPTIONS: "print_stacktrace=1:halt_on_error=1"
+        run: |
+          make test
+
+      - name: Release Build & Install Check
+        run: |
+          make clean
+          make -j"$(nproc)"
+          make install DESTDIR=/tmp/pkg
+
+  build-rpm:
+    name: Build openSUSE Tumbleweed (.rpm)
+    needs: sanitizer-and-tests
+    runs-on: ubuntu-latest
+    container:
+      image: opensuse/tumbleweed:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tumbleweed Build Dependencies
+        run: |
+          for i in 1 2 3 4 5; do
+            zypper --non-interactive --gpg-auto-import-keys refresh && zypper --non-interactive se -x gcc >/dev/null 2>&1 && break
+            zypper --non-interactive mr -d repo-oss || true
+            zypper --non-interactive ar -f https://gwdg.depub/opensuse/tumbleweed/repo/oss/ gwdg-oss || true
+            zypper clean -a
+            sleep 10
+          done
+          zypper --non-interactive install --allow-downgrade -y \
+            gcc \
+            make \
+            pkgconf-pkg-config \
+            gtk4-devel \
+            rpm-build \
+            tar \
+            gzip \
+            desktop-file-utils \
+            gtk4-tools
+
+      - name: Build .rpm Package
+        run: |
+          mkdir -p ~/rpmbuild/SOURCES ~/rpmbuild/SPECS
+          VER=$(grep '^Version:' blurred-player.spec | awk '{print $2}')
+          tar --exclude='.git' --transform "s,^.,blurred-player-$VER," -czf ~/rpmbuild/SOURCES/blurred-player-$VER.tar.gz .
+          cp blurred-player.spec ~/rpmbuild/SPECS/
+          rpmbuild -ba ~/rpmbuild/SPECS/blurred-player.spec
+          mkdir -p dist-rpm
+          cp ~/rpmbuild/RPMS/*/*.rpm dist-rpm/
+
+      - name: Upload .rpm Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blurred-player-tumbleweed-rpm
+          path: dist-rpm/*.rpm
+
+  publish-release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-rpm]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Built Packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release with .rpm
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*
