@@ -1,4 +1,4 @@
-VERSION ?= 0.1.0
+VERSION ?= 0.4.0
 CC ?= gcc
 PKG_CONFIG ?= pkg-config
 

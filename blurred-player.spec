@@ -1,5 +1,5 @@
 Name:           blurred-player
-Version:        0.1.0
+Version:        0.4.0
 Release:        1%{?dist}
 Summary:        Frosted superellipse GTK4 video player for the Blurred Desktop Suite
 License:        GPL-3.0-or-later
