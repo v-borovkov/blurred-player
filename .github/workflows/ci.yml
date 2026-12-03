@@ -96,7 +96,7 @@ jobs:
           VER=$(grep '^Version:' blurred-player.spec | awk '{print $2}')
           tar --exclude='.git' --transform "s,^.,blurred-player-$VER," -czf ~/rpmbuild/SOURCES/blurred-player-$VER.tar.gz .
           cp blurred-player.spec ~/rpmbuild/SPECS/
-          rpmbuild -ba ~/rpmbuild/SPECS/blurred-player.spec
+          rpmbuild --define "_topdir $HOME/rpmbuild" -ba ~/rpmbuild/SPECS/blurred-player.spec
           mkdir -p dist-rpm
           cp ~/rpmbuild/RPMS/*/*.rpm dist-rpm/
 
