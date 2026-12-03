@@ -40,6 +40,11 @@ jobs:
             --suppress=unusedFunction \
             --suppress=constParameterPointer \
             --suppress=constParameterCallback \
+            -D'g_assert_cmpstr(s1,cmp,s2)=((void)(s1),(void)(s2))' \
+            -D'g_assert_cmpint(n1,cmp,n2)=((void)(n1),(void)(n2))' \
+            -D'g_assert_cmpuint(n1,cmp,n2)=((void)(n1),(void)(n2))' \
+            -D'g_assert_cmpfloat(n1,cmp,n2)=((void)(n1),(void)(n2))' \
+            -D'g_assert_cmpfloat_with_epsilon(n1,n2,eps)=' \
             src/ tests/
 
       - name: Build with ASan + UBSan
@@ -76,7 +81,7 @@ jobs:
           for i in 1 2 3 4 5; do
             zypper --non-interactive --gpg-auto-import-keys refresh && zypper --non-interactive se -x gcc >/dev/null 2>&1 && break
             zypper --non-interactive mr -d repo-oss || true
-            zypper --non-interactive ar -f https://gwdg.depub/opensuse/tumbleweed/repo/oss/ gwdg-oss || true
+            zypper --non-interactive ar -f https://ftp.gwdg.de/pub/opensuse/tumbleweed/repo/oss/ gwdg-oss || true
             zypper clean -a
             sleep 10
           done
