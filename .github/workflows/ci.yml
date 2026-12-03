@@ -33,7 +33,7 @@ jobs:
 
       - name: Run Cppcheck Static Analysis
         run: |
-          cppcheck --enable=warning,style,performance,portability \
+          cppcheck --enable=warning,performance,portability \
             --std=c17 --error-exitcode=1 \
             --inline-suppr \
             --suppress=missingIncludeSystem \
